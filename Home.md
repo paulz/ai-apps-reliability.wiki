@@ -11,3 +11,19 @@ AI applications:
 2. Software
 3. Vector DB
 4. Machine Learning
+
+Challenges:
+1. Non-deterministic outcomes
+2. Similarity are approximation
+3. Cross discipline
+
+Changes:
+1. Test Drive against LLM, not mock
+2. Pair with Prompt Engineer and Data Scientists
+
+Results:
+1. Reliable outcomes, >99%
+2. Faster iterations and feedback
+3. Easy bug fixes, reproducibility
+4. Creative AI app, at high temp >= 1.0
+
