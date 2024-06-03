@@ -14,10 +14,10 @@ AI applications:
 
 Challenges:
 1. Non-deterministic outcomes
-2. Similarity are approximation
-3. Cross discipline
+2. Similarity is approximation
+3. Cross discipline development
 
-Changes:
+XP Process Changes:
 1. Test Drive against LLM, not mock
 2. Pair with Prompt Engineer and Data Scientists
 
