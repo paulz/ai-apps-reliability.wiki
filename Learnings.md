@@ -13,6 +13,7 @@ Continued Discoveries:
 3. Iterate on Prompt and Functions definitions
 3. Extract into a separate suite, that can be run repeatedly 
 4. Log LLM response to debug
+5. Pass test seed to LLM to generate repeatable tests. See [[Seed LLM from Tests]]
 
 
 Outcome:
