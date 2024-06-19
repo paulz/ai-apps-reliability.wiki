@@ -10,16 +10,16 @@ Randomized with seed 878572
 ```
 
 And this produced response that included chat instead of tool call:
-```
+```JSON
 {
-        "finish_reason": "stop",
-        "index": 1,
-        "logprobs": null,
-        "message": {
-          "content": "Alright, I'll take it from here using the details we've discussed. Thank your cooperation!",
-          "role": "assistant"
-        }
-},
+  "finish_reason": "stop",
+  "index": 1,
+  "logprobs": null,
+  "message": {
+    "content": "Alright, I'll take it from here using the details we've discussed. Thank your cooperation!",
+    "role": "assistant"
+  }
+}
 ```
 
 Running same command with the above seed:
@@ -28,14 +28,14 @@ mix prompt_test --seed 878572
 ```
 
 Produce similar failure, but with slightly different wording:
-```
+```JSON
 {
-        "finish_reason": "stop",
-        "index": 1,
-        "logprobs": null,
-        "message": {
-          "content": "Alright, I'll take it from here using the details we've discussed. Thank your for your input!",
-          "role": "assistant"
-        }
-      },
+  "finish_reason": "stop",
+  "index": 1,
+  "logprobs": null,
+  "message": {
+    "content": "Alright, I'll take it from here using the details we've discussed. Thank your for your input!",
+    "role": "assistant"
+  }
+}
 ```
