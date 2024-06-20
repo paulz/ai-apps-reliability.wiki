@@ -1,5 +1,13 @@
 Continued Discoveries:
 
+# Organization of tests
+1. Separate suite of AI tests
+2. CI job runs on commit
+3. CI job that can run N iterations with expected M success rate
+4. enable experimental branches `prompt_experiment/**' to run on CI only AI tests
+5. AI tests should be light and fast, not load databases, require docker
+6. Only keep tests that have been known to fail.
+
 # Repeated tests
 
 1. Rerun same tests multiple time to measure reliability. 
