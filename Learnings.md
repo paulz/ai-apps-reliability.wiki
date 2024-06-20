@@ -16,10 +16,42 @@ Continued Discoveries:
 5. Pass test seed to LLM to generate repeatable tests. See [[Seed LLM from Tests]]
 
 
-Outcome:
+### Outcome
+
 - better prompt and function definitions
 - multi level retry
 - test bench to bring future bugs and failures for investigation
+
+### Common Exceptions
+
+#### `multi_tool_use.parallel`
+
+```JSON
+{
+  "finish_reason": "tool_calls",
+  "index": 3,
+  "logprobs": null,
+  "message": {
+    "content": null,
+    "role": "assistant",
+    "tool_calls": [
+      {
+        "function": {
+          "arguments": "{\"tool_uses\":[{\"recipient_name\":\"product_title\",\"parameters\":{\"content\":\"Story Scribe\"}},{\"recipient_name\":\"one_liner\",\"parameters\":{\"content\":\"Transform interview transcripts into actionable user stories\"}}]}",
+          "name": "multi_tool_use.parallel"
+        },
+        "id": "call_IzGXwVa5OfBd9XcCJOkt2q0s",
+        "type": "function"
+      }
+    ]
+  }
+}
+```
+To extract actual tool calls:
+1. Parse `arguments` JSON object
+2. Iterate over `tool_uses` array to call functions:
+   1. get function name from `recipient_name` value
+   2. `parameters` will be JSON object for function arguments
 
 
 ## Dialog Tests
