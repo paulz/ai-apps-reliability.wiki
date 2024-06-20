@@ -34,6 +34,21 @@ Continued Discoveries:
 
 #### `multi_tool_use.parallel`
 
+Sometimes OpenAI Chat GPT API calls unknown function `multi_tool_use.parallel`
+
+It happened 15 times out of 200 test runs with 2 tests.
+
+Model, date and system fingerprint from the response:
+```JSON
+    "created": 1718860418,
+    "id": "chatcmpl-9c4P4NYve8k2afG0pko70lTUSsEoT",
+    "model": "gpt-4o-2024-05-13",
+    "object": "chat.completion",
+    "system_fingerprint": "fp_f4e629d0a5",
+```
+Chat completion get this JSON:
+showing call to `multi_tool_use.parallel` function
+
 ```JSON
 {
   "finish_reason": "tool_calls",
@@ -55,6 +70,39 @@ Continued Discoveries:
   }
 }
 ```
+
+while expecting a regular documented JSON.
+See below example showing `tool_calls` with 2 functions:
+```JSON
+{
+  "finish_reason": "tool_calls",
+  "index": 4,
+  "logprobs": null,
+  "message": {
+    "content": null,
+    "role": "assistant",
+    "tool_calls": [
+      {
+        "function": {
+          "arguments": "{\"content\": \"StoryCrafter\"}",
+          "name": "product_title"
+        },
+        "id": "call_IzGXwVa5OfBd9XcCJOkt2q0s",
+        "type": "function"
+      },
+      {
+        "function": {
+          "arguments": "{\"content\": \"Transform raw interview transcripts into editable user stories.\"}",
+          "name": "one_liner"
+        },
+        "id": "call_CEoZ8WKaYcsdPMWpYXqkmAVe",
+        "type": "function"
+      }
+    ]
+  }
+}
+```
+
 To extract actual tool calls:
 1. Parse `arguments` JSON object
 2. Iterate over `tool_uses` array to call functions:
